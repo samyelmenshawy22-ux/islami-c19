@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:islami_c19_prod/generated/assets.dart';
 import 'package:islami_c19_prod/models/tab_info.dart';
+import 'package:islami_c19_prod/tabs/quran_tab/quran_tab_content.dart';
 import 'package:islami_c19_prod/utils/app_colors.dart';
 
 class MainLayout extends StatefulWidget {
@@ -13,32 +15,32 @@ class _MainLayoutState extends State<MainLayout> {
   int selectedIndex = 0;
   List<TabInfo> tabs = [
     TabInfo(
-      iconPath: "assets/images/quran_ic.png",
-      backgroundImage: "assets/images/back_home_image.png",
-      content: Container(),
+      iconPath: Assets.images.quranIc.path,
+      backgroundImage: Assets.images.backHomeImage.path,
+      content: const QuranTabContent(),
       label: "Quran",
     ),
     TabInfo(
-      iconPath: "assets/images/hadeeth_ic.png",
-      backgroundImage: "assets/images/back_home_image.png",
+      iconPath: Assets.images.hadeethIc.path,
+      backgroundImage: Assets.images.backHomeImage.path,
       content: Container(),
       label: "Hadeeth",
     ),
     TabInfo(
-      iconPath: "assets/images/sebha_ic.png",
-      backgroundImage: "assets/images/back_home_image.png",
+      iconPath: Assets.images.sebhaIc.path,
+      backgroundImage: Assets.images.backHomeImage.path,
       content: Container(),
       label: "Sebha",
     ),
     TabInfo(
-      iconPath: "assets/images/radio_ic.png",
-      backgroundImage: "assets/images/back_home_image.png",
+      iconPath: Assets.images.radioIc.path,
+      backgroundImage: Assets.images.backHomeImage.path,
       content: Container(),
       label: "Radio",
     ),
     TabInfo(
-      iconPath: "assets/images/time_ic.png",
-      backgroundImage: "assets/images/back_home_image.png",
+      iconPath: Assets.images.timeIc.path,
+      backgroundImage: Assets.images.backHomeImage.path,
       content: Container(),
       label: "Time",
     ),
@@ -70,6 +72,17 @@ class _MainLayoutState extends State<MainLayout> {
             ),
           ),
         ),
+      ),
+      body: Stack(
+        children: [
+          Image.asset(
+            tabs[selectedIndex].backgroundImage,
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+          ),
+          SafeArea(child: tabs[selectedIndex].content),
+        ],
       ),
     );
   }
